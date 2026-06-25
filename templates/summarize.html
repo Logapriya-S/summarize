@@ -1,0 +1,106 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="row">
+    <div class="col-lg-10 mx-auto">
+        <h1>Document Summarizer</h1>
+        
+        {% if not text_extracted %}
+        <div class="card mt-4">
+            <div class="card-header">
+                <h5>Upload Document</h5>
+            </div>
+            <div class="card-body">
+                <form method="POST" enctype="multipart/form-data">
+                    <div class="mb-3">
+                        <label for="file" class="form-label">Choose PDF or TXT file:</label>
+                        <input type="file" class="form-control" id="file" name="file" accept=".pdf,.txt" required>
+                        <div class="form-text">Supported formats: PDF, TXT (Max size: 16MB)</div>
+                    </div>
+                    <button type="submit" class="btn btn-primary"> Extract Text</button>
+                </form>
+            </div>
+        </div>
+        {% else %}
+        <div class="card mt-4">
+            <div class="card-header">
+                <h5>Document Preview</h5>
+            </div>
+            <div class="card-body">
+                <div class="mb-3">
+                    <label class="form-label"><strong>Extracted Text (Preview):</strong></label>
+                    <textarea class="form-control" rows="8" readonly>{{ original_text }}</textarea>
+                </div>
+                <button type="button" class="btn btn-success" id="summarizeBtn">Generate Summary</button>
+                <div class="spinner-border text-primary d-none" role="status" id="loadingSpinner">
+                    <span class="visually-hidden">Loading...</span>
+                </div>
+            </div>
+        </div>
+        
+        <div class="card mt-4 d-none" id="summaryCard">
+            <div class="card-header">
+                <h5>Generated Summary</h5>
+            </div>
+            <div class="card-body">
+                <div class="mb-3">
+                    <textarea class="form-control" rows="10" id="summaryText" readonly></textarea>
+                </div>
+                <a href="{{ url_for('download_summary') }}" class="btn btn-info" id="downloadBtn" style="display:none;">
+                     Download Summary 
+                </a>
+            </div>
+        </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const summarizeBtn = document.getElementById('summarizeBtn');
+    const loadingSpinner = document.getElementById('loadingSpinner');
+    const summaryCard = document.getElementById('summaryCard');
+    const summaryText = document.getElementById('summaryText');
+    const downloadBtn = document.getElementById('downloadBtn');
+    
+    if (summarizeBtn) {
+        summarizeBtn.addEventListener('click', function() {
+            // Show loading state
+            summarizeBtn.disabled = true;
+            summarizeBtn.textContent = 'Generating...';
+            loadingSpinner.classList.remove('d-none');
+            
+            // Make AJAX request to generate summary
+            fetch('/generate_summary', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                }
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.error) {
+                    alert('Error: ' + data.error);
+                } else {
+                    // Show summary
+                    summaryText.value = data.summary;
+                    summaryCard.classList.remove('d-none');
+                    downloadBtn.style.display = 'inline-block';
+                }
+            })
+            .catch(error => {
+                alert('Error generating summary: ' + error);
+            })
+            .finally(() => {
+                // Hide loading state
+                summarizeBtn.disabled = false;
+                summarizeBtn.textContent = 'Generate Summary';
+                loadingSpinner.classList.add('d-none');
+            });
+        });
+    }
+});
+</script>
+{% endblock %}

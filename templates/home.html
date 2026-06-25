@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="row">
+    <div class="col-lg-8 mx-auto">
+        <div class="jumbotron bg-light p-5 rounded">
+            <h1 class="display-4">Legal Document Summarizer</h1>
+            <p class="lead">Automatically summarize complex legal documents using advanced AI technology. Upload your PDF or text files and get concise, accurate summaries in seconds.</p>
+            {% if not current_user.is_authenticated %}
+            <hr class="my-4">
+            <p>Please log in to start summarizing your legal documents.</p>
+            <a class="btn btn-primary btn-lg" href="{{ url_for('login') }}" role="button">Login to Start</a>
+            {% else %}
+            <hr class="my-4">
+            <p>Ready to summarize your legal documents?</p>
+            <a class="btn btn-primary btn-lg" href="{{ url_for('summarize') }}" role="button">Start Summarizing</a>
+            {% endif %}
+        </div>
+        
+        <div class="row mt-4">
+            <div class="col-md-4">
+                <div class="card h-100">
+                    <div class="card-body">
+                        <h5 class="card-title"> Fast Processing</h5>
+                        <p class="card-text">Get summaries of complex legal documents in seconds using state-of-the-art AI models.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card h-100">
+                    <div class="card-body">
+                        <h5 class="card-title"> Multiple Formats</h5>
+                        <p class="card-text">Support for PDF and TXT files. Upload any legal document format we support.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card h-100">
+                    <div class="card-body">
+                        <h5 class="card-title">⬇ Download Results</h5>
+                        <p class="card-text">Download your summaries as formatted PDF documents for easy sharing and storage.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

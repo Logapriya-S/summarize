@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="row">
+    <div class="col-lg-8 mx-auto">
+        <h1>About Legal Document Summarizer</h1>
+        
+        <div class="card mt-4">
+            <div class="card-body">
+                <h5 class="card-title">Purpose</h5>
+                <p class="card-text">This application helps legal professionals, students, and researchers quickly understand complex legal documents by generating concise, accurate summaries using advanced natural language processing technology.</p>
+            </div>
+        </div>
+        
+        <div class="card mt-3">
+            <div class="card-body">
+                <h5 class="card-title">Technology</h5>
+                <p class="card-text">Built using Facebook's BART (Bidirectional and Auto-Regressive Transformers) model, specifically fine-tuned for summarization tasks. The application processes legal documents and extracts key information while maintaining legal accuracy and context.</p>
+            </div>
+        </div>
+        
+        <div class="card mt-3">
+            <div class="card-body">
+                <h5 class="card-title">Features</h5>
+                <ul class="list-group list-group-flush">
+                    <li class="list-group-item"> Support for PDF and TXT file formats</li>
+                    <li class="list-group-item"> Advanced AI-powered summarization</li>
+                    <li class="list-group-item"> Secure user authentication</li>
+                    <li class="list-group-item"> PDF summary download</li>
+                    <li class="list-group-item"> Responsive web interface</li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="card mt-3">
+            <div class="card-body">
+                <h5 class="card-title"> Privacy & Security</h5>
+                <p class="card-text">Your documents are processed securely and are not stored permanently on our servers. All uploaded files are automatically deleted after processing to ensure your privacy and confidentiality.</p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
